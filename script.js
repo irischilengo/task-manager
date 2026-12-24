@@ -186,3 +186,36 @@ function createTask(title) {
 ================================= */
 
 renderTasks();
+
+// TASK MODAL CONTROLS
+
+const taskModal = document.getElementById("taskModal");
+const openTaskModal = document.getElementById("openTaskModal");
+const closeTaskModal = document.getElementById("closeModal");
+const cancelTaskModal = document.getElementById("cancelModal");
+
+function openModal() {
+    taskModal.classList.add("active");
+}
+
+function closeModal() {
+    taskModal.classList.remove("active");
+}
+
+openTaskModal.addEventListener("click", openModal);
+closeTaskModal.addEventListener("click", closeModal);
+cancelTaskModal.addEventListener("click", closeModal);
+
+// Close when clicking outside the modal
+taskModal.addEventListener("click", function(event) {
+    if (event.target === taskModal) {
+        closeModal();
+    }
+});
+
+// Close with Escape key
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeModal();
+    }
+});
